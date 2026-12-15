@@ -1,0 +1,252 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Bouquet Builder</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500&family=Playfair+Display:wght@400;600&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            background: #faf7f2;
+            color: #45463f;
+            font-family: 'DM Sans', sans-serif;
+        }
+
+        header {
+            background: #e8ede5;
+            padding: 25px;
+            text-align: center;
+        }
+
+        header h1 {
+            font-family: 'Playfair Display', serif;
+            color: #657765;
+            font-size: 38px;
+        }
+
+        header a {
+            color: #9d7077;
+            text-decoration: none;
+        }
+
+        .container {
+            max-width: 850px;
+            margin: 45px auto;
+            padding: 30px;
+        }
+
+        h2 {
+            font-family: 'Playfair Display', serif;
+            color: #9d7077;
+            margin-top: 30px;
+        }
+
+        .choices {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .choice {
+            background: white;
+            border: 2px solid #e5d7d4;
+            border-radius: 8px;
+            padding: 13px 18px;
+            cursor: pointer;
+            font-family: inherit;
+            font-size: 14px;
+        }
+
+        .choice:hover {
+            background: #f1e6e3;
+        }
+
+        .choice.selected {
+            background: #a87d82;
+            color: white;
+            border-color: #a87d82;
+        }
+
+        .generate {
+            display: block;
+            margin: 40px auto;
+            background: #657765;
+            color: white;
+            border: none;
+            padding: 16px 35px;
+            border-radius: 5px;
+            font-size: 15px;
+            cursor: pointer;
+        }
+
+        .generate:hover {
+            background: #4e6150;
+        }
+
+        .result {
+            display: none;
+            background: #f1e6e3;
+            padding: 30px;
+            border-radius: 10px;
+            text-align: center;
+            margin-top: 30px;
+        }
+
+        .result h2 {
+            margin-top: 0;
+        }
+
+        .bouquet-icon {
+            font-size: 65px;
+            margin: 15px;
+        }
+
+        footer {
+            text-align: center;
+            padding: 25px;
+            background: #657765;
+            color: white;
+        }
+
+        footer a {
+            color: white;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h1>The Bouquet Builder</h1>
+        <p>Create a bouquet that is uniquely yours.</p>
+        <a href="index.html">← Back to Floral Design</a>
+    </header>
+
+    <main class="container">
+
+        <h2>1. Choose Your Flowers</h2>
+        <p>Select the flowers you would like in your bouquet.</p>
+
+        <div class="choices" id="flowers">
+            <button class="choice" data-value="Roses">🌹 Roses</button>
+            <button class="choice" data-value="Tulips">🌷 Tulips</button>
+            <button class="choice" data-value="Peonies">🌸 Peonies</button>
+            <button class="choice" data-value="Daisies">🌼 Daisies</button>
+            <button class="choice" data-value="Lilies">💐 Lilies</button>
+            <button class="choice" data-value="Hydrangeas">🪻 Hydrangeas</button>
+        </div>
+
+        <h2>2. Choose a Color Palette</h2>
+
+        <div class="choices" id="colors">
+            <button class="choice" data-value="Soft Pink">🌸 Soft Pink</button>
+            <button class="choice" data-value="Classic White">🤍 Classic White</button>
+            <button class="choice" data-value="Peach and Cream">🍑 Peach and Cream</button>
+            <button class="choice" data-value="Bright and Colorful">🌈 Bright and Colorful</button>
+            <button class="choice" data-value="Lavender">💜 Lavender</button>
+        </div>
+
+        <h2>3. Choose Your Arrangement Style</h2>
+
+        <div class="choices" id="styles">
+            <button class="choice" data-value="Romantic">Romantic</button>
+            <button class="choice" data-value="Modern">Modern</button>
+            <button class="choice" data-value="Wildflower">Wildflower</button>
+            <button class="choice" data-value="Classic">Classic</button>
+        </div>
+
+        <button class="generate" onclick="createBouquet()">
+            Create My Bouquet ✿
+        </button>
+
+        <div class="result" id="result">
+            <h2>Your Custom Bouquet!</h2>
+
+            <div class="bouquet-icon">💐</div>
+
+            <h3 id="bouquetName"></h3>
+
+            <p id="bouquetDescription"></p>
+
+            <button class="choice" onclick="window.print()">
+                Print My Bouquet
+            </button>
+        </div>
+
+    </main>
+
+    <footer>
+        <p>The Art of Floral Design</p>
+        <a href="index.html">Return to Homepage</a>
+    </footer>
+
+    <script>
+        function setupChoices(sectionId) {
+            const buttons = document.querySelectorAll(
+                "#" + sectionId + " .choice"
+            );
+
+            buttons.forEach(button => {
+                button.addEventListener("click", () => {
+                    button.classList.toggle("selected");
+                });
+            });
+        }
+
+        setupChoices("flowers");
+        setupChoices("colors");
+        setupChoices("styles");
+
+        function createBouquet() {
+
+            const flowers = Array.from(
+                document.querySelectorAll("#flowers .selected")
+            ).map(button => button.dataset.value);
+
+            const colors = Array.from(
+                document.querySelectorAll("#colors .selected")
+            ).map(button => button.dataset.value);
+
+            const styles = Array.from(
+                document.querySelectorAll("#styles .selected")
+            ).map(button => button.dataset.value);
+
+            if (flowers.length === 0 ||
+                colors.length === 0 ||
+                styles.length === 0) {
+
+                alert("Please choose at least one option in each category!");
+                return;
+            }
+
+            const name = styles[0] + " " + colors[0] + " Bouquet";
+
+            const description =
+                "Your " + styles.join(", ") +
+                " arrangement features " + flowers.join(", ") +
+                ". The color palette is " + colors.join(" and ") +
+                ". This bouquet would make a beautiful gift or centerpiece!";
+
+            document.getElementById("bouquetName").textContent = name;
+
+            document.getElementById("bouquetDescription").textContent =
+                description;
+
+            document.getElementById("result").style.display = "block";
+
+            document.getElementById("result").scrollIntoView({
+                behavior: "smooth"
+            });
+        }
+    </script>
+
+</body>
+</html>
